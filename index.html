@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>上岸训练营 | 考公刷题网页</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <nav class="topbar">
+      <div class="brand-lockup">
+        <p class="eyebrow">考公上岸训练场</p>
+        <strong>上岸训练营</strong>
+      </div>
+      <div class="nav-pills">
+        <button class="nav-pill is-active" data-view-target="home">主页</button>
+        <button class="nav-pill" data-view-target="practice">训练区</button>
+        <button class="nav-pill" data-view-target="mistakes">错题本</button>
+        <button class="nav-pill" data-view-target="growth">成长档案</button>
+      </div>
+    </nav>
+
+    <section id="view-home" class="app-view active">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">考公上岸训练场</p>
+          <h1>上岸训练营</h1>
+          <p class="hero-text">
+            不是机械刷题，而是把每一道题都变成你的判断力、速度感和稳定心态。
+            你每天来这里做几题，网页会记住你的薄弱点、错题轨迹和上岸节奏。
+          </p>
+          <div class="library-strip">
+            <span id="librarySummary">题库加载中</span>
+          </div>
+          <div class="hero-actions">
+            <button id="startMissionBtn" class="primary-btn">开始今日训练</button>
+            <button id="reviewMistakesBtn" class="secondary-btn">去看错题本</button>
+          </div>
+          <div class="countdown-card">
+            <div>
+              <span class="countdown-label">目标考试日</span>
+              <input id="examDateInput" type="date" />
+            </div>
+            <div class="countdown-metric">
+              <strong id="countdownValue">--</strong>
+              <span id="countdownHint">设定考试日期，建立冲刺感</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="focus-panel">
+          <div class="focus-header">
+            <span>今日节奏</span>
+            <strong id="dailyState">稳定推进中</strong>
+          </div>
+          <div class="power-track">
+            <div class="power-bar">
+              <div id="powerFill" class="power-fill"></div>
+            </div>
+            <div class="power-meta">
+              <span>上岸值</span>
+              <strong id="powerValue">0%</strong>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span>今日完成</span>
+              <strong id="todayCount">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>累计正确率</span>
+              <strong id="accuracyValue">0%</strong>
+            </article>
+            <article class="stat-card">
+              <span>连胜节拍</span>
+              <strong id="streakValue">0</strong>
+            </article>
+            <article class="stat-card">
+              <span>错题库存</span>
+              <strong id="mistakeCount">0</strong>
+            </article>
+          </div>
+          <div class="coach-note">
+            <span>教练提示</span>
+            <p id="coachMessage">先用 5 题热身，把正确率打稳，再做专项突破。</p>
+          </div>
+        </section>
+      </header>
+
+    </section>
+
+    <section id="view-practice" class="app-view">
+      <div class="page-head">
+        <div>
+          <p class="section-label">训练区</p>
+          <h2>每道题都带走一个方法</h2>
+        </div>
+        <button class="ghost-btn" data-view-target="home">返回主页</button>
+      </div>
+
+      <div class="practice-layout">
+        <section class="question-zone">
+          <div class="question-card">
+            <div class="section-head compact">
+              <div class="question-controls">
+                <label>
+                  <span>题包</span>
+                  <select id="packSelect">
+                    <option value="all">全部题包</option>
+                    <option value="national">国考风格</option>
+                    <option value="provincial">省考风格</option>
+                    <option value="specialized">专项突破</option>
+                  </select>
+                </label>
+                <label>
+                  <span>模式</span>
+                  <select id="modeSelect">
+                    <option value="smart">智能训练</option>
+                    <option value="sprint">5题快刷</option>
+                    <option value="challenge">10题闯关</option>
+                    <option value="timed">限时训练</option>
+                    <option value="mistakes">错题回炉</option>
+                    <option value="random">随机漫游</option>
+                  </select>
+                </label>
+                <label>
+                  <span>模块</span>
+                  <select id="categorySelect">
+                    <option value="all">全部模块</option>
+                    <option value="言语理解">言语理解</option>
+                    <option value="判断推理">判断推理</option>
+                    <option value="数量关系">数量关系</option>
+                    <option value="资料分析">资料分析</option>
+                    <option value="常识判断">常识判断</option>
+                  </select>
+                </label>
+                <label>
+                  <span>专题</span>
+                  <select id="topicSelect">
+                    <option value="all">全部专题</option>
+                    <option value="verbal-main">言语主旨</option>
+                    <option value="verbal-fill">言语选词</option>
+                    <option value="logic-deduction">判断逻辑</option>
+                    <option value="definition-analogy">判断定义</option>
+                    <option value="math-rate">数量基础</option>
+                    <option value="math-engineer">数量工程行程</option>
+                    <option value="data-growth">资料增长比重</option>
+                    <option value="data-current">资料现期基期</option>
+                    <option value="common-law">常识法律制度</option>
+                    <option value="common-humanity">常识人文科技</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="question-topline">
+              <span id="questionBadge" class="question-badge">智能训练</span>
+              <div class="question-meta">
+                <span id="questionCategory">言语理解</span>
+                <span id="questionDifficulty">中等</span>
+              </div>
+            </div>
+            <div class="question-progress">
+              <div class="progress-bar">
+                <div id="sessionFill" class="session-fill"></div>
+              </div>
+              <span id="sessionText">第 1 题</span>
+            </div>
+            <div class="session-status">
+              <span id="sessionModeHint">本轮刚开始，先稳住前两题。</span>
+              <span id="sessionTimer">不限时</span>
+            </div>
+            <h3 id="questionPrompt" class="question-prompt"></h3>
+            <div id="optionsContainer" class="options-list"></div>
+
+            <div class="question-actions">
+              <button id="submitBtn" class="primary-btn">提交答案</button>
+              <button id="showAnswerBtn" class="ghost-btn">先看解析</button>
+              <button id="nextBtn" class="secondary-btn">下一题</button>
+            </div>
+          </div>
+
+          <div id="resultPanel" class="result-panel hidden">
+            <div class="result-state">
+              <strong id="resultTitle">这题做得不错</strong>
+              <span id="resultTag">方法命中</span>
+            </div>
+            <div class="result-grid">
+              <article>
+                <span>正确答案</span>
+                <p id="answerText"></p>
+              </article>
+              <article>
+                <span>出题人想考你什么</span>
+                <p id="explanationText"></p>
+              </article>
+              <article>
+                <span>高频陷阱</span>
+                <p id="trapText"></p>
+              </article>
+              <article>
+                <span>这题要带走</span>
+                <p id="takeawayText"></p>
+              </article>
+            </div>
+            <label class="note-box">
+              <span>我的复盘一句话</span>
+              <textarea id="reflectionInput" rows="3" placeholder="比如：遇到转折词先看作者态度，不急着在选项里找同义替换"></textarea>
+            </label>
+            <div class="result-actions">
+              <button id="saveReflectionBtn" class="ghost-btn">保存复盘</button>
+              <button id="markFavoriteBtn" class="ghost-btn">标记值得二刷</button>
+            </div>
+          </div>
+
+          <div id="sessionSummaryPanel" class="session-summary hidden">
+            <div class="result-state">
+              <strong id="sessionSummaryTitle">本轮训练完成</strong>
+              <span id="sessionSummaryTag">继续保持这个节奏</span>
+            </div>
+            <div class="session-summary-grid">
+              <article>
+                <span>完成题数</span>
+                <p id="sessionSummaryCount">0 题</p>
+              </article>
+              <article>
+                <span>本轮正确率</span>
+                <p id="sessionSummaryAccuracy">0%</p>
+              </article>
+              <article>
+                <span>用时</span>
+                <p id="sessionSummaryTime">0 分 0 秒</p>
+              </article>
+            </div>
+            <div class="result-actions">
+              <button id="restartSessionBtn" class="primary-btn" type="button">再来一轮</button>
+            </div>
+          </div>
+
+          <div id="sessionReportPanel" class="session-report hidden">
+            <div class="section-head compact">
+              <div>
+                <p class="section-label">模考报告</p>
+                <h2>这一轮最该补哪一类</h2>
+              </div>
+            </div>
+            <div class="session-report-grid">
+              <article class="session-report-card">
+                <span>薄弱专题</span>
+                <div id="sessionWeakTopics" class="session-weak-topics"></div>
+              </article>
+              <article class="session-report-card">
+                <span>下一轮建议</span>
+                <p id="sessionNextAdvice" class="session-next-advice"></p>
+              </article>
+              <article class="session-report-card trend-card">
+                <span>最近 3 轮趋势</span>
+                <div id="sessionTrendList" class="session-trend-list"></div>
+              </article>
+            </div>
+            <div class="section-head compact report-subhead">
+              <div>
+                <p class="section-label">错题回看</p>
+                <h2>把失分点讲清楚</h2>
+              </div>
+            </div>
+            <div id="sessionWrongList" class="session-wrong-list empty-state">
+              这一轮没有错题，保持这个状态。
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="view-mistakes" class="app-view">
+      <div class="page-head">
+        <div>
+          <p class="section-label">错题本</p>
+          <h2>反复打掉真正的失分点</h2>
+        </div>
+        <div class="hero-actions">
+          <button id="mistakePracticeBtn" class="secondary-btn">错题模式训练</button>
+          <button class="ghost-btn" data-view-target="home">返回主页</button>
+        </div>
+      </div>
+      <section class="board-card mistake-layout">
+        <div id="mistakeBook" class="mistake-book empty-state">
+          暂时还没有错题，保持这个势头。
+        </div>
+      </section>
+    </section>
+
+    <section id="view-growth" class="app-view">
+      <div class="page-head">
+        <div>
+          <p class="section-label">成长档案</p>
+          <h2>把题感慢慢练成稳定发挥</h2>
+        </div>
+        <button class="ghost-btn" data-view-target="home">返回主页</button>
+      </div>
+
+      <div class="growth-layout">
+        <section class="side-card">
+          <div class="section-head compact">
+            <div>
+              <p class="section-label">今日任务</p>
+              <h2>练得有章法</h2>
+            </div>
+          </div>
+          <div id="missionList" class="mission-list"></div>
+        </section>
+
+        <section class="side-card">
+          <div class="section-head compact">
+            <div>
+              <p class="section-label">能力雷达</p>
+              <h2>模块体感</h2>
+            </div>
+          </div>
+          <div id="categoryRadar" class="category-radar"></div>
+        </section>
+
+        <section class="side-card">
+          <div class="section-head compact">
+            <div>
+              <p class="section-label">一句提气</p>
+              <h2>今日备忘</h2>
+            </div>
+          </div>
+          <blockquote id="dailyQuote" class="daily-quote"></blockquote>
+        </section>
+
+        <section class="board-card growth-reflection-card">
+          <div class="section-head compact">
+            <div>
+              <p class="section-label">复盘区</p>
+              <h2>你自己的方法库</h2>
+            </div>
+          </div>
+          <label class="note-box growth-note-box">
+            <span>自由复盘</span>
+            <textarea id="freeReflectionInput" rows="4" placeholder="比如：资料分析先看单位和时间；判断推理一旦出现充分条件，先想逆否命题"></textarea>
+          </label>
+          <div class="result-actions growth-note-actions">
+            <button id="saveFreeReflectionBtn" class="primary-btn">保存这条想法</button>
+          </div>
+          <div id="reflectionWall" class="reflection-wall empty-state">
+            做完题写下自己的判断过程，这里会慢慢长出你的题感。
+          </div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <div id="reflectionModal" class="reflection-modal hidden">
+    <div class="reflection-modal-backdrop"></div>
+    <section class="reflection-modal-card">
+      <div class="section-head compact">
+        <div>
+          <p class="section-label">复盘操作</p>
+          <h2>修改或删除这条记录</h2>
+        </div>
+        <button id="closeReflectionModalBtn" class="ghost-btn" type="button">关闭</button>
+      </div>
+      <div class="reflection-modal-meta">
+        <span id="reflectionModalCategory">自由复盘</span>
+        <span id="reflectionModalDate">--</span>
+      </div>
+      <label class="note-box modal-note-box">
+        <span>复盘内容</span>
+        <textarea id="reflectionModalInput" rows="6" placeholder="在这里修改你的想法"></textarea>
+      </label>
+      <div class="result-actions modal-actions">
+        <button id="saveReflectionEditBtn" class="primary-btn" type="button">保存修改</button>
+        <button id="deleteReflectionBtn" class="secondary-btn danger-btn" type="button">删除这条</button>
+        <button id="cancelReflectionModalBtn" class="ghost-btn" type="button">取消</button>
+      </div>
+    </section>
+  </div>
+  <script src="./questions.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
